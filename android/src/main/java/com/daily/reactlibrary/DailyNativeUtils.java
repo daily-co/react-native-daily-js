@@ -70,7 +70,8 @@ public class DailyNativeUtils extends ReactContextBaseJavaModule implements Perm
 
             @Override
             public void onHostDestroy() {
-                clearAllBackgroundTimers();
+                // Don't clear background timers here: the JS context can outlive the
+                // Activity, and its timers must keep firing. They're cleared in invalidate().
                 emitEvent(EVENT_ON_HOST_DESTROY, Arguments.createMap());
                 DailyOngoingMeetingForegroundService.stop(reactContext);
             }
