@@ -7,21 +7,33 @@ The Daily JavaScript library for React Native.
 This package introduces some constraints on what OS/SDK versions your project can support:
 
 - **React Native**: >= 0.71
-- **iOS**: Deployment target >= 12.0
+- **iOS**: Deployment target >= 14.0
 - **Android**: `minSdkVersion` >= 24
+
+> The App Store now requires apps to be built with Xcode 26, which officially supports iOS 15.0 and later. So although this package works on iOS 14.0, most apps will target iOS 15.0 or later.
 
 ## Installation
 
 Install `react-native-daily-js` along with its peer dependencies:
 
 ```bash
-npm i @daily-co/react-native-daily-js @react-native-async-storage/async-storage react-native-get-random-values@^1.11.0
+npm i @daily-co/react-native-daily-js @react-native-async-storage/async-storage@^2.2.0 react-native-get-random-values@^1.11.0
 npm i --save-exact @daily-co/react-native-webrtc@155.0.1-daily.1
 ```
 
-> `@react-native-async-storage/async-storage` versions 1.24+, 2.x and 3.x are all supported.
+### Which AsyncStorage version to install
 
-> **Upgrading from an earlier version?** `react-native-background-timer` is no longer a peer dependency: `react-native-daily-js` now keeps timers running in the background on Android by itself. You can remove it with `npm uninstall react-native-background-timer`. If it is still installed, it will still be autolinked, and it does not build with Android Gradle Plugin 9 (Expo SDK 58 / React Native 0.88+).
+The command above installs AsyncStorage 2.x, which works with every setup this package supports. If your app meets the requirements below, you can install AsyncStorage 3.x instead:
+
+| AsyncStorage | iOS deployment target | Kotlin version (`kotlinVersion` in `android/build.gradle`) |
+|---|---|---|
+| `^3.2.0` (latest) | 15.0 or later | 2.1 or later |
+| `~3.1.1` | 14.0 or later | 2.1 or later |
+| `^2.2.0` (default) | 14.0 or later | Any |
+
+Don't use AsyncStorage 3.0.x: it doesn't build on Android without extra setup. Use 3.1.0 or later instead.
+
+> **Upgrading from an earlier version?** You no longer need `react-native-background-timer`: `react-native-daily-js` now keeps Android timers running in the background by itself. Remove it with `npm uninstall react-native-background-timer`. If you leave it installed, it is still autolinked and breaks the Android build with Android Gradle Plugin 9 (Expo SDK 58 / React Native 0.88+).
 
 Then, follow the below steps to set up your native project on each platform. **Note that these steps rely on React Native autolinking.**
 
@@ -29,13 +41,11 @@ Then, follow the below steps to set up your native project on each platform. **N
 
 ### iOS
 
-Update the `platform` in your `Podfile`, since `@daily-co/react-native-webrtc` only works on iOS 12 and above:
+Update the `platform` in your `Podfile`, since `@daily-co/react-native-webrtc` only works on iOS 14 and above:
 
 ```ruby
-platform :ios, '12.0'
+platform :ios, '14.0'
 ```
-
-> If you wish to **send screen share** from iOS, it only works on **iOS 14** and above. Therefore, in this case, please switch to using iOS 14.0 instead of iOS 12.0.
 
 Then run:
 
