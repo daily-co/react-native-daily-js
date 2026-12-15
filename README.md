@@ -6,6 +6,7 @@ The Daily JavaScript library for React Native.
 
 This package introduces some constraints on what OS/SDK versions your project can support:
 
+- **React Native**: >= 0.71
 - **iOS**: Deployment target >= 12.0
 - **Android**: `minSdkVersion` >= 24
 
@@ -14,11 +15,15 @@ This package introduces some constraints on what OS/SDK versions your project ca
 Install `react-native-daily-js` along with its peer dependencies:
 
 ```bash
-npm i @daily-co/react-native-daily-js @react-native-async-storage/async-storage@^1.15.7 react-native-background-timer@^2.3.1 react-native-get-random-values@^1.9.0
+npm i @daily-co/react-native-daily-js @react-native-async-storage/async-storage react-native-get-random-values@^1.11.0
 npm i --save-exact @daily-co/react-native-webrtc@155.0.1-daily.1
 ```
 
-Then, follow the below steps to set up your native project on each platform. **Note that these steps assume you're using a version of React Native that supports autolinking (>= 60).**
+> `@react-native-async-storage/async-storage` versions 1.24+, 2.x and 3.x are all supported.
+
+> **Upgrading from an earlier version?** `react-native-background-timer` is no longer a peer dependency: `react-native-daily-js` now keeps timers running in the background on Android by itself. You can remove it with `npm uninstall react-native-background-timer`. If it is still installed, it will still be autolinked, and it does not build with Android Gradle Plugin 9 (Expo SDK 58 / React Native 0.88+).
+
+Then, follow the below steps to set up your native project on each platform. **Note that these steps rely on React Native autolinking.**
 
 > If your project uses [Expo](https://expo.dev/), use the [`config-plugin-rn-daily-js` configuration package](https://www.npmjs.com/package/@daily-co/config-plugin-rn-daily-js) instead of the following steps.
 

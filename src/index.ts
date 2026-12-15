@@ -4,7 +4,7 @@ import DailyMediaView from './DailyMediaView';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import iOSCallObjectBundleCache from './iOSCallObjectBundleCache';
 import 'react-native-url-polyfill/auto'; // Applies global URL polyfill
-import BackgroundTimer from 'react-native-background-timer';
+import { AndroidBackgroundTimer } from './AndroidBackgroundTimer';
 import { encode as btoa, decode as atob } from 'base-64';
 import {
   Platform,
@@ -118,11 +118,22 @@ function setupGlobals(): void {
   // the "voip" background mode capability, which keeps the app running normally
   // during a call.
   if (Platform.OS === 'android') {
-    global.clearTimeout = BackgroundTimer.clearTimeout.bind(BackgroundTimer);
-    global.clearInterval = BackgroundTimer.clearInterval.bind(BackgroundTimer);
-    global.setInterval = BackgroundTimer.setInterval.bind(BackgroundTimer);
-    global.setTimeout = (fn: () => void, ms = 0) =>
-      BackgroundTimer.setTimeout(fn, ms);
+    const backgroundTimer = new AndroidBackgroundTimer(
+      DailyNativeUtils,
+      dailyNativeUtilsEventEmitter
+    );
+    global.clearTimeout = backgroundTimer.clearTimeout.bind(backgroundTimer);
+    global.clearInterval = backgroundTimer.clearInterval.bind(backgroundTimer);
+    global.setInterval = (
+      fn: (...args: unknown[]) => void,
+      ms = 0,
+      ...args: unknown[]
+    ) => backgroundTimer.setInterval(fn, ms, ...args);
+    global.setTimeout = (
+      fn: (...args: unknown[]) => void,
+      ms = 0,
+      ...args: unknown[]
+    ) => backgroundTimer.setTimeout(fn, ms, ...args);
   }
 
   global.DailyNativeUtils = {
