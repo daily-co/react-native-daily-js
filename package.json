@@ -2,7 +2,7 @@
   "name": "@daily-co/react-native-daily-js",
   "private": true,
   "//": "^ COMMENT OUT 'private: true' BEFORE RUNNING NPM PUBLISH",
-  "version": "0.89.0",
+  "version": "0.90.0",
   "description": "React Native library for making video calls using Daily",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -32,8 +32,7 @@
     "baseUrl": "https://github.com/daily-co/react-native-daily-js"
   },
   "dependencies": {
-    "@daily-co/daily-js": "^0.94.0",
-    "@types/react-native-background-timer": "^2.0.0",
+    "@daily-co/daily-js": "^0.95.0",
     "base-64": "^1.0.0",
     "react-native-url-polyfill": "^1.1.2"
   },
@@ -41,8 +40,7 @@
   "peerDependencies": {
     "@daily-co/react-native-webrtc": "^155.0.1-daily.1",
     "@react-native-async-storage/async-storage": "^1.24.0 || ^2.0.0 || ^3.0.0",
-    "react-native": ">=0.68.0",
-    "react-native-background-timer": "^2.4.1",
+    "react-native": ">=0.71.0",
     "react-native-get-random-values": "^1.11.0"
   },
   "devDependencies": {
@@ -51,7 +49,6 @@
     "@types/base-64": "^1.0.0",
     "@types/react": "18.3.21",
     "react-native": "0.76.9",
-    "react-native-background-timer": "^2.4.1",
     "typescript": "^5.8.3"
   }
 }

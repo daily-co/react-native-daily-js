@@ -36,8 +36,8 @@ android {
         versionCode 1
         versionName "1.0"
     }
-    lintOptions {
-        abortOnError false
+    lint {
+        abortOnError = false
     }
     compileOptions {
         sourceCompatibility = 1.8
@@ -64,8 +64,7 @@ repositories {
 }
 
 dependencies {
-    //noinspection GradleDynamicVersion
-    implementation 'com.facebook.react:react-native:+'  // From node_modules
+    implementation 'com.facebook.react:react-android' // From node_modules
 
     //For dev only
     //implementation 'com.facebook.react:react-android:0.76.9'  // From node_modules
